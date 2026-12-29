@@ -252,12 +252,13 @@ destructuring syntax. This has a few advantages:
 1. When someone looks at the function signature, it's immediately clear what
    properties are being used.
 2. It can be used to simulate named parameters.
-3. Destructuring also clones the specified primitive values of the argument
-   object passed into the function. This can help prevent side effects. Note:
-   objects and arrays that are destructured from the argument object are NOT
-   cloned.
-4. Linters can warn you about unused properties, which would be impossible
-   without destructuring.
+3. Linters can flag unused destructured parameters.
+
+Reassigning a parameter only changes the local variable. For example, assigning
+a new value to `title` in either version of `createMenu` below leaves the caller's
+title unchanged. If a property holds an object or array, destructuring gives
+you a reference to that same object or array. The caller can still see any
+changes you make to its contents.
 
 **Bad:**
 
